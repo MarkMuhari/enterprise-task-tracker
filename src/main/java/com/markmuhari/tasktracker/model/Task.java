@@ -7,11 +7,11 @@ import java.util.UUID;
 public class Task {
 
     private final UUID id;
+    private final LocalDateTime createdAt;
     private String title;
     private String description;
     private TaskStatus status;
     private User assignee;
-    private final LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public Task(String title, String description) {
@@ -91,12 +91,6 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", status=" + status +
-                ", assignee=" + (assignee != null ? assignee.getName() : "Unassigned") +
-                ", createdAt=" + createdAt +
-                '}';
+        return "Task{" + "id=" + id + ", title='" + title + '\'' + ", status=" + status + ", assignee=" + (assignee != null ? assignee.getName() : "Unassigned") + ", createdAt=" + createdAt + '}';
     }
 }
