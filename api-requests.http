@@ -1,0 +1,58 @@
+### 1. Create a new task (POST)
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Design PostgreSQL database schema",
+  "description": "Create tables and foreign keys for tasks and users"
+}
+
+### 2. Create another task (POST)
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Write Docker Compose file",
+  "description": "Configure local PostgreSQL container for development"
+}
+
+### 3. Get all tasks (GET)
+GET http://localhost:8081/api/tasks
+
+### 4. Get tasks filtered by status (GET)
+GET http://localhost:8081/api/tasks?status=TODO
+
+### 5. Full update of a task (PUT) - Replace the UUID with an actual ID from POST response
+PUT http://localhost:8081/api/tasks/09c2434c-1d1c-40fc-ba05-937ec4fac2ca
+Content-Type: application/json
+
+{
+  "title": "Design and migrate PostgreSQL schema",
+  "description": "Use Flyway migrations for tasks and users tables"
+}
+
+### 6. Partial status update (PATCH) - Replace the UUID with an actual ID
+PATCH http://localhost:8081/api/tasks/09c2434c-1d1c-40fc-ba05-937ec4fac2ca
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### 7. Validation test: Create task with blank title (Expect 400 Bad Request)
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "description": "This request should fail validation"
+}
+
+### 8. Exception handling test: Update non-existent task (Expect 404 Not Found)
+PUT http://localhost:8081/api/tasks/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "title": "Ghost task",
+  "description": "Should return a clean 404 JSON error"
+}

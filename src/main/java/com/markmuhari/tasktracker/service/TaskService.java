@@ -4,10 +4,12 @@ import com.markmuhari.tasktracker.exception.TaskNotFoundException;
 import com.markmuhari.tasktracker.model.Task;
 import com.markmuhari.tasktracker.model.TaskStatus;
 import com.markmuhari.tasktracker.model.User;
+import org.springframework.stereotype.Service;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Service
 public class TaskService {
     private final Map<UUID, Task> taskStorage = new HashMap<>();
 
@@ -49,4 +51,9 @@ public class TaskService {
         return taskStorage.values().stream().collect(Collectors.groupingBy(Task::getStatus, Collectors.counting()));
     }
 
+    public Task updateTaskDetails(UUID taskId, String newTitle, String newDescription) {
+        Task task = findTaskById(taskId).orElseThrow(() -> new TaskNotFoundException(taskId));
+        task.updateDetails(newTitle, newDescription);
+        return task;
+    }
 }
