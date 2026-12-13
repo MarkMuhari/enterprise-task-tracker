@@ -28,7 +28,7 @@ public class TaskController {
         if (status != null) {
             return taskService.getTasksByStatus(status);
         }
-        return taskService.getAllTask();
+        return taskService.getAllTasks();
     }
 
     @GetMapping("/{id}")

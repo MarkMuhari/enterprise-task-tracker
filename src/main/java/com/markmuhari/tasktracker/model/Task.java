@@ -1,18 +1,37 @@
 package com.markmuhari.tasktracker.model;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
+@Entity
+@Table(name = "tasks")
 public class Task {
 
-    private final UUID id;
-    private final LocalDateTime createdAt;
+    @Id
+    private UUID id;
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(nullable = false)
     private String title;
+
+    @Column(length = 1000)
     private String description;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private TaskStatus status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignee_id")
     private User assignee;
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    protected Task() {
+    }
 
     public Task(String title, String description) {
         if (title == null || title.isBlank()) {
